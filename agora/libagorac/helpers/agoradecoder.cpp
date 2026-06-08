@@ -1,6 +1,7 @@
 #include "agoradecoder.h"
 #include "agoralog.h"
 #include <iostream>
+#include <cstring>
 
 AgoraDecoder::AgoraDecoder(){
 }

@@ -9,6 +9,7 @@ cdata.set_quoted('GST_PACKAGE_NAME', 'agora source and sink pluging')
 cdata.set_quoted('GST_PACKAGE_ORIGIN', 'https://www.agora.io')
 configure_file(output : 'config.h', configuration : cdata)
 
+agora_link_args = ['-L/usr/local/lib', '-lgstagorac', '-lagora_rtc_sdk']
 
 # agorasink
 agorasink_sources = [
@@ -24,12 +25,9 @@ gstagorasink = library('gstagorasink',
   agorasink_sources,
   c_args: plugin_c_args,
   dependencies : [gst_dep,x264, swscale, opus, av],
+  link_args: agora_link_args,
   install : true,
   install_dir : plugins_install_dir,
-  objects: [
-        '/usr/local/lib/libgstagorac.so',
-        '/usr/local/lib/libagora_rtc_sdk.so',
-    ]
 )
 
 # agorasrc
@@ -47,12 +45,9 @@ gstagorasrc = library('gstagorasrc',
   agorasrc_sources,
   c_args: plugin_c_args,
   dependencies : [gst_dep,x264, swscale, opus,av, gst_base_dep],
+  link_args: agora_link_args,
   install : true,
   install_dir : plugins_install_dir,
-  objects: [
-        '/usr/local/lib/libgstagorac.so',
-        '/usr/local/lib/libagora_rtc_sdk.so',
-    ]
 )
 
 # agoraio
@@ -71,12 +66,9 @@ gstagorio = library('gstagoraio',
   agoraio_sources,
   c_args: plugin_c_args,
   dependencies : [gst_dep,x264, swscale, opus,av,gst_base_dep, gst_app_dep],
+  link_args: agora_link_args,
   install : true,
   install_dir : plugins_install_dir,
-  objects: [
-        '/usr/local/lib/libgstagorac.so',
-        '/usr/local/lib/libagora_rtc_sdk.so',
-    ]
 )
 
 # agoraioudp
@@ -92,12 +84,9 @@ gstagorioudp = library('gstagoraioudp',
   agoraioudp_sources,
   c_args: plugin_c_args,
   dependencies : [gst_dep,x264, swscale, opus,av, gst_base_dep, gst_app_dep],
+  link_args: agora_link_args,
   install : true,
   install_dir : plugins_install_dir,
-  objects: [
-        '/usr/local/lib/libgstagorac.so',
-        '/usr/local/lib/libagora_rtc_sdk.so',
-    ]
 )
 
 
